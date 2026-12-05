@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Testify Automation: Web and Automation Services</title>
+    <meta name="description" content="Testify Automation builds websites, automations and software that ease business workflows. New websites, redesigns, workflow automation and custom builds for Tampa Bay and beyond." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --black:#0A0A0A;
+        --ink:#111111;
+        --white:#FFFFFF;
+        --paper:#F4F4F2;
+        --red:#FF2B1F;
+        --red-dark:#D91E12;
+        --grey:#6E6E6A;
+        --line:#0A0A0A;
+        --line-soft:#D8D8D3;
+        --display:"Anton", "Arial Narrow", sans-serif;
+        --body:"Archivo", Helvetica, Arial, sans-serif;
+        --mono:"IBM Plex Mono", "Courier New", monospace;
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--white);
+        color:var(--ink);
+        font-family:var(--body);
+        font-size:17px;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      ::selection{ background:var(--red); color:var(--white); }
+      a{ color:inherit; }
+      img, svg{ display:block; max-width:100%; }
+      .mono{ font-family:var(--mono); }
+
+      /* ---------- top bar ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:50;
+        background:var(--black); color:var(--white);
+        border-bottom:3px solid var(--red);
+      }
+      .topbar-in{
+        max-width:1440px; margin:0 auto;
+        display:flex; align-items:center; justify-content:space-between; gap:16px;
+        padding:10px clamp(16px,4vw,48px);
+      }
+      .brand{
+        font-family:var(--display); font-size:20px; letter-spacing:.06em;
+        text-transform:uppercase; text-decoration:none; display:flex; align-items:center; gap:10px;
+        min-height:36px;
+      }
+      .brand .dot{ width:11px; height:11px; background:var(--red); flex:none; }
+      .brand small{ font-family:var(--mono); font-size:10px; letter-spacing:.18em; color:#B9B9B4; font-weight:400; }
+      nav.main{ display:flex; gap:4px; }
+      nav.main a{
+        font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+        text-decoration:none; padding:10px 12px; min-height:36px; display:inline-flex; align-items:center;
+      }
+      nav.main a:hover{ background:var(--red); color:var(--white); }
+      @media (max-width:640px){
+        .brand small{ display:none; }
+        .topbar-in{ flex-direction:column; align-items:flex-start; gap:2px; padding-top:8px; padding-bottom:8px; }
+        nav.main{ flex-wrap:wrap; }
+        nav.main a{ padding:10px 10px 10px 0; font-size:11px; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero{
+        background:var(--black); color:var(--white);
+        padding:clamp(40px,7vw,96px) clamp(16px,4vw,48px) 0;
+        position:relative;
+      }
+      .hero-in{ max-width:1440px; margin:0 auto; }
+      h1.wordmark{
+        font-family:var(--display);
+        font-size:clamp(74px,17.5vw,268px);
+        line-height:.88; margin:0; text-transform:uppercase; letter-spacing:.005em;
+        font-weight:400;
+      }
+      h1.wordmark .outline{
+        color:transparent;
+        -webkit-text-stroke:2.5px var(--white);
+      }
+      h1.wordmark .red{ color:var(--red); -webkit-text-stroke:0; }
+      h1.wordmark .automation{
+        display:block;
+        font-size:.64em;
+        letter-spacing:.01em;
+        white-space:nowrap;
+      }
+      @media (max-width:640px){
+        h1.wordmark{ font-size:clamp(58px,17vw,84px); }
+        h1.wordmark .automation{ font-size:.60em; }
+        h1.wordmark .outline{ -webkit-text-stroke-width:1.8px; }
+      }
+      .hero-sub{
+        display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(24px,4vw,64px);
+        margin-top:clamp(28px,4vw,48px); align-items:start;
+      }
+      .hero-sub h2{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(28px,4.2vw,58px); line-height:1.02; margin:0;
+      }
+      .hero-sub h2 em{ font-style:normal; color:var(--red); }
+      .hero-sub p{ margin:6px 0 0; font-size:clamp(16px,1.4vw,19px); color:#D9D9D4; max-width:46ch; }
+      .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+      .btn{
+        font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+        text-decoration:none; padding:14px 22px; min-height:48px;
+        display:inline-flex; align-items:center; gap:10px; border:2px solid var(--white);
+        background:transparent; color:var(--white); cursor:pointer;
+      }
+      .btn.solid{ background:var(--red); border-color:var(--red); color:var(--white); }
+      .btn:hover{ background:var(--white); color:var(--black); border-color:var(--white); }
+      .btn.solid:hover{ background:var(--white); color:var(--red-dark); border-color:var(--white); }
+      .hero-schematic{ margin-top:clamp(36px,5vw,64px); border-top:1px solid #2C2C2C; }
+      .hero-schematic svg{ width:100%; height:auto; }
+      @media (max-width:760px){ .hero-sub{ grid-template-columns:1fr; } }
+
+      /* ---------- marquee ---------- */
+      .marquee{
+        background:var(--red); color:var(--white); overflow:hidden;
+        border-top:3px solid var(--black); border-bottom:3px solid var(--black);
+        padding:10px 0;
+      }
+      .marquee-track{
+        display:flex; gap:0; width:max-content;
+        font-family:var(--display); text-transform:uppercase; font-size:clamp(20px,2.6vw,34px);
+        letter-spacing:.04em; white-space:nowrap;
+        animation:scroll 26s linear infinite;
+      }
+      .marquee-track span{ padding:0 18px; }
+      .marquee-track .o{ color:transparent; -webkit-text-stroke:1.5px var(--white); }
+      @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+      @media (prefers-reduced-motion: reduce){
+        .marquee-track{ animation:none; }
+        html{ scroll-behavior:auto; }
+      }
+
+      /* ---------- sections shared ---------- */
+      section{ padding:clamp(56px,8vw,110px) clamp(16px,4vw,48px); }
+      .wrap{ max-width:1440px; margin:0 auto; }
+      .sec-head{
+        display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+        border-bottom:3px solid var(--line); padding-bottom:14px; margin-bottom:clamp(30px,4vw,52px);
+      }
+      .sec-head h2{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(40px,6.5vw,92px); line-height:.95; margin:0;
+      }
+      .sec-head .idx{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--red); text-transform:uppercase; }
+
+      /* ---------- services ---------- */
+      .svc{ border-bottom:2px solid var(--line); }
+      .svc:first-of-type{ border-top:2px solid var(--line); }
+      .svc-row{
+        display:grid; grid-template-columns:90px 1fr 1.1fr 44px; gap:clamp(14px,3vw,40px);
+        align-items:center; padding:clamp(20px,3vw,34px) 6px;
+        transition:background .15s ease, color .15s ease;
+      }
+      .svc-row:hover{ background:var(--black); color:var(--white); }
+      .svc-row:hover .svc-desc{ color:#D9D9D4; }
+      .svc-row:hover .svc-arrow{ color:var(--red); transform:translateX(6px); }
+      .svc-num{ font-family:var(--mono); font-size:14px; color:var(--red); letter-spacing:.1em; }
+      .svc-name{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(26px,3.6vw,52px); line-height:1; margin:0;
+      }
+      .svc-desc{ margin:0; color:#3D3D3A; font-size:16px; max-width:52ch; }
+      .svc-tags{ display:block; margin-top:8px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); }
+      .svc-arrow{ font-size:30px; line-height:1; transition:transform .15s ease; justify-self:end; }
+      @media (max-width:760px){
+        .svc-row{ grid-template-columns:52px 1fr 30px; }
+        .svc-desc{ grid-column:2 / 3; }
+        .svc-arrow{ grid-row:1; grid-column:3; }
+      }
+
+      /* ---------- work ---------- */
+      .work-sec{ background:var(--paper); border-top:3px solid var(--black); border-bottom:3px solid var(--black); }
+      .work-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,3vw,36px); }
+      .work-card{ background:var(--white); border:3px solid var(--black); display:flex; flex-direction:column; }
+      .work-card.wide{ grid-column:1 / -1; }
+      @media (max-width:820px){ .work-grid{ grid-template-columns:1fr; } }
+
+      .thumb{ position:relative; border-bottom:3px solid var(--black); overflow:hidden; background:var(--white); }
+      .thumb .frame{ padding:clamp(14px,2.4vw,26px); }
+      .view-label{
+        font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+        margin:0 0 10px; display:flex; justify-content:space-between;
+      }
+      .view-label .tag-old{ color:var(--grey); }
+      .view-label .tag-new{ color:var(--red); }
+
+      /* schematic browser mock */
+      .mock{ border:2px solid var(--black); background:var(--white); }
+      .mock-bar{ display:flex; align-items:center; gap:6px; border-bottom:2px solid var(--black); padding:7px 10px; }
+      .mock-bar i{ width:9px; height:9px; border:2px solid var(--black); border-radius:50%; display:block; }
+      .mock-bar .url{ margin-left:8px; flex:1; border:2px solid var(--black); height:14px; }
+      .mock-body{ padding:14px; }
+      .bar{ height:12px; background:var(--black); margin-bottom:10px; }
+      .bar.thin{ height:7px; background:#B9B9B4; }
+      .bar.red{ background:var(--red); }
+      .bar.w40{ width:40%; } .bar.w55{ width:55%; } .bar.w70{ width:70%; } .bar.w85{ width:85%; }
+      .mock-hero{ border:2px solid var(--black); padding:16px 14px; margin-bottom:12px; }
+      .mock-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+      .mock-cols .cell{ border:2px solid var(--black); height:52px; position:relative; }
+      .mock-cols .cell::after{ content:""; position:absolute; left:8px; right:8px; top:10px; height:6px; background:#B9B9B4; box-shadow:0 12px 0 #D8D8D3, 0 24px 0 #D8D8D3; }
+      .mock-btn{ display:inline-block; background:var(--red); color:var(--white); font-family:var(--mono); font-size:10px; letter-spacing:.14em; padding:8px 14px; text-transform:uppercase; margin-top:4px; }
+      .mock-btn.blk{ background:var(--black); }
+      .old-note{ font-family:Georgia, serif; font-style:italic; color:#6E6E6A; font-size:13px; margin:8px 0 0; }
+      .stars{ color:var(--red); font-size:15px; letter-spacing:3px; }
+
+      .work-info{ padding:clamp(18px,2.6vw,28px); display:flex; flex-direction:column; gap:10px; flex:1; }
+      .work-info h3{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(26px,3vw,40px); line-height:1; margin:0;
+      }
+      .work-info p{ margin:0; color:#3D3D3A; max-width:60ch; }
+      .work-meta{
+        margin-top:auto; padding-top:12px; border-top:1px solid var(--line-soft);
+        display:flex; flex-wrap:wrap; gap:8px 22px;
+        font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey);
+      }
+      .work-meta b{ color:var(--red); font-weight:600; }
+      .work-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+      .work-links a{
+        font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+        text-decoration:none; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center; gap:8px;
+        border:2px solid var(--black); background:var(--white); color:var(--black);
+      }
+      .work-links a.primary{ background:var(--black); color:var(--white); }
+      .work-links a.primary:hover{ background:var(--red); border-color:var(--red); color:var(--white); }
+      .work-links a:hover{ background:var(--black); color:var(--white); }
+
+      /* Taylor: Rinseline style card */
+      .taylor-card .thumb{ background:#FFF6E0; }
+      .taylor-card .thumb .frame{ padding-bottom:18px; }
+      .taylor-mock{ border:2px solid var(--black); background:#FFFBEB; overflow:hidden; }
+      .taylor-mock .mock-bar{ background:#FFF6E0; }
+      .taylor-mock .mock-bar .url{ font-family:var(--mono); font-size:10px; letter-spacing:.06em; display:flex; align-items:center; padding:0 8px; height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .taylor-hero{ padding:18px 16px 16px; border-bottom:2px dashed var(--black); background:#FFFBEB; }
+      .taylor-kicker{ font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#8A5A00; margin:0 0 8px; }
+      .taylor-headline{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(28px,4vw,48px); line-height:.95; margin:0; color:var(--black); }
+      .taylor-headline span{ color:#FF5A1F; }
+      .taylor-sub{ font-size:14px; color:#3D3D3A; margin:10px 0 0; max-width:52ch; }
+      .taylor-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+      .taylor-btn{ display:inline-block; background:#FF5A1F; color:var(--white); font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.14em; padding:10px 16px; text-transform:uppercase; border:2px solid var(--black); box-shadow:3px 3px 0 var(--black); }
+      .taylor-btn.secondary{ background:var(--white); color:var(--black); box-shadow:none; }
+      .taylor-phone{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; }
+      .wash-strip{ display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; border-bottom:2px solid var(--black); }
+      .wash-side{ padding:12px 14px; min-height:74px; }
+      .wash-side.dirty{ background:linear-gradient(135deg,#6B6B5E,#8A8A7A 45%,#5A5A4E); color:var(--white); }
+      .wash-side.clean{ background:linear-gradient(135deg,#FFFFFF,#FFF3D6); color:var(--black); }
+      .wash-side .wash-label{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; opacity:.9; }
+      .wash-side .wash-text{ font-family:var(--display); text-transform:uppercase; font-size:18px; line-height:1; margin-top:6px; letter-spacing:.02em; }
+      .wash-nozzle{ display:flex; flex-direction:column; align-items:center; justify-content:center; background:#FFD23F; border-left:2px solid var(--black); border-right:2px solid var(--black); padding:8px 12px; text-align:center; }
+      .wash-nozzle .nozzle-icon{ font-size:22px; line-height:1; }
+      .wash-nozzle .nozzle-text{ font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; margin-top:4px; white-space:nowrap; }
+      .ticket-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--white); }
+      .ticket{ padding:12px 14px; border-right:2px dashed #D8D8D3; }
+      .ticket:last-child{ border-right:0; }
+      .ticket .ticket-top{ font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:#FF5A1F; }
+      .ticket .ticket-name{ font-family:var(--display); text-transform:uppercase; font-size:15px; line-height:1.05; margin-top:5px; }
+      .ticket .ticket-desc{ font-size:12px; color:#6E6E6A; margin-top:4px; line-height:1.4; }
+      @media (max-width:640px){
+        .wash-strip{ grid-template-columns:1fr; }
+        .wash-nozzle{ border-left:0; border-right:0; border-top:2px solid var(--black); border-bottom:2px solid var(--black); padding:10px; }
+        .ticket-row{ grid-template-columns:1fr; }
+        .ticket{ border-right:0; border-bottom:2px dashed #D8D8D3; }
+        .ticket:last-child{ border-bottom:0; }
+      }
+
+      /* ---------- process ---------- */
+      .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); border:3px solid var(--black); }
+      .step{ padding:clamp(20px,2.6vw,32px); border-right:3px solid var(--black); position:relative; }
+      .step:last-child{ border-right:0; }
+      .step .n{
+        font-family:var(--display); font-size:clamp(44px,5vw,72px); line-height:1;
+        color:transparent; -webkit-text-stroke:2px var(--black);
+      }
+      .step.active{ background:var(--black); color:var(--white); }
+      .step.active .n{ -webkit-text-stroke:2px var(--red); }
+      .step.active p{ color:#D9D9D4; }
+      .step h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(20px,2vw,27px); margin:14px 0 8px; }
+      .step p{ margin:0; font-size:15px; color:#3D3D3A; }
+      .step .arr{ position:absolute; top:22px; right:18px; font-family:var(--mono); color:var(--red); font-size:18px; }
+      @media (max-width:900px){
+        .process-grid{ grid-template-columns:1fr 1fr; }
+        .step:nth-child(2){ border-right:0; }
+        .step:nth-child(1), .step:nth-child(2){ border-bottom:3px solid var(--black); }
+      }
+      @media (max-width:520px){
+        .process-grid{ grid-template-columns:1fr; }
+        .step{ border-right:0; border-bottom:3px solid var(--black); }
+        .step:last-child{ border-bottom:0; }
+      }
+
+      /* ---------- manifesto ---------- */
+      .manifesto{ background:var(--black); color:var(--white); }
+      .manifesto .big{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(30px,4.6vw,64px); line-height:1.08; margin:0; max-width:22ch;
+      }
+      .manifesto .big .r{ color:var(--red); }
+      .manifesto .big .o{ color:transparent; -webkit-text-stroke:1.5px var(--white); }
+      .manifesto-grid{ display:grid; grid-template-columns:1.3fr .7fr; gap:clamp(28px,5vw,80px); align-items:end; }
+      .manifesto p.side{ margin:0; color:#D9D9D4; font-size:17px; max-width:44ch; }
+      .manifesto p.side + p.side{ margin-top:14px; }
+      .stats{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #2C2C2C; margin-top:clamp(36px,5vw,60px); }
+      .stat{ padding:22px 18px 4px 0; }
+      .stat .v{ font-family:var(--display); font-size:clamp(34px,4vw,54px); line-height:1; }
+      .stat .v span{ color:var(--red); }
+      .stat .k{ font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#B9B9B4; margin-top:8px; }
+      @media (max-width:760px){ .manifesto-grid{ grid-template-columns:1fr; } .stats{ grid-template-columns:1fr; } .stat{ padding-bottom:14px; } }
+
+      /* ---------- contact / footer ---------- */
+      footer{ background:var(--white); padding:clamp(56px,8vw,110px) clamp(16px,4vw,48px) 0; }
+      .foot-in{ max-width:1440px; margin:0 auto; }
+      .foot-kicker{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--red); margin:0 0 10px; }
+      .foot-big{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(52px,11.5vw,180px); line-height:.9; margin:0;
+      }
+      .foot-big .o{ color:transparent; -webkit-text-stroke:2.5px var(--black); }
+      .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; border:3px solid var(--black); margin-top:clamp(30px,4vw,52px); }
+      .contact-cell{ padding:clamp(22px,3vw,36px); }
+      .contact-cell + .contact-cell{ border-left:3px solid var(--black); }
+      .contact-cell .k{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--grey); margin:0 0 10px; }
+      .contact-cell a.big-link{
+        font-family:var(--display); font-weight:400; text-transform:uppercase; text-decoration:none;
+        font-size:clamp(24px,3.4vw,44px); line-height:1.05; display:inline-block; min-height:44px;
+        border-bottom:4px solid var(--red);
+        word-break:break-all;
+      }
+      .contact-cell a.big-link:hover{ background:var(--red); color:var(--white); }
+      .contact-cell p{ margin:12px 0 0; color:#3D3D3A; font-size:15px; }
+      .copy-btn{
+        margin-top:16px; font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+        background:var(--black); color:var(--white); border:2px solid var(--black);
+        padding:10px 18px; min-height:44px; cursor:pointer;
+      }
+      .copy-btn:hover{ background:var(--red); border-color:var(--red); }
+      .copy-btn.done{ background:var(--white); color:var(--black); }
+      @media (max-width:700px){
+        .contact-grid{ grid-template-columns:1fr; }
+        .contact-cell + .contact-cell{ border-left:0; border-top:3px solid var(--black); }
+      }
+      .colophon{
+        margin-top:clamp(36px,5vw,60px); background:var(--black); color:#B9B9B4;
+        margin-left:calc(-1 * clamp(16px,4vw,48px)); margin-right:calc(-1 * clamp(16px,4vw,48px));
+        padding:18px clamp(16px,4vw,48px);
+        display:flex; flex-wrap:wrap; gap:8px 28px; justify-content:space-between;
+        font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+      }
+      .colophon .w{ color:var(--white); }
+      .colophon .r{ color:var(--red); }
+
+      .reveal{ opacity:1; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======= TOP BAR ======= -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Testify&nbsp;Automation <small>Web · Automation · Software</small></a>
+        <nav class="main" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ======= HERO ======= -->
+    <div class="hero" id="top">
+      <div class="hero-in">
+        <h1 class="wordmark">Testify<span class="outline automation">Automation</span></h1>
+
+        <div class="hero-sub">
+          <h2>Websites that sell.<br />Systems that <em>run themselves.</em></h2>
+          <div>
+            <p>Testify Automations combines modern web development with intelligent business automation to help businesses establish their online presence, attract more customers and streamline everyday operations.</p>
+            <div class="hero-cta">
+              <a class="btn solid" href="#work">See the work ↓</a>
+              <a class="btn" href="#contact">Start a project</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-schematic" aria-hidden="true">
+          <svg viewBox="0 0 1440 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="">
+            <g stroke="#3A3A3A" stroke-width="1.5">
+              <rect x="10" y="30" width="330" height="130"/>
+              <line x1="10" y1="58" x2="340" y2="58"/>
+              <circle cx="28" cy="44" r="4"/><circle cx="46" cy="44" r="4"/><circle cx="64" cy="44" r="4"/>
+              <line x1="30" y1="84" x2="250" y2="84" stroke="#FF2B1F" stroke-width="6"/>
+              <line x1="30" y1="106" x2="300" y2="106"/>
+              <line x1="30" y1="122" x2="270" y2="122"/>
+              <rect x="30" y="136" width="86" height="14" fill="#FF2B1F" stroke="none"/>
+            </g>
+            <g stroke="#FF2B1F" stroke-width="1.5">
+              <line x1="340" y1="95" x2="470" y2="95"/>
+              <path d="M462 88 L472 95 L462 102" fill="none"/>
+            </g>
+            <g stroke="#3A3A3A" stroke-width="1.5">
+              <rect x="480" y="52" width="120" height="86"/>
+              <line x1="480" y1="80" x2="600" y2="80"/>
+              <line x1="500" y1="100" x2="580" y2="100"/>
+              <line x1="500" y1="116" x2="560" y2="116"/>
+            </g>
+            <g stroke="#FF2B1F" stroke-width="1.5">
+              <line x1="600" y1="95" x2="730" y2="95"/>
+              <path d="M722 88 L732 95 L722 102" fill="none"/>
+            </g>
+            <g stroke="#3A3A3A" stroke-width="1.5">
+              <circle cx="800" cy="95" r="42"/>
+              <circle cx="800" cy="95" r="16"/>
+              <line x1="800" y1="53" x2="800" y2="72"/><line x1="800" y1="118" x2="800" y2="137"/>
+              <line x1="758" y1="95" x2="777" y2="95"/><line x1="823" y1="95" x2="842" y2="95"/>
+            </g>
+            <g stroke="#FF2B1F" stroke-width="1.5">
+              <line x1="842" y1="95" x2="972" y2="95"/>
+              <path d="M964 88 L974 95 L964 102" fill="none"/>
+            </g>
+            <g stroke="#3A3A3A" stroke-width="1.5">
+              <rect x="982" y="30" width="448" height="130"/>
+              <line x1="982" y1="58" x2="1430" y2="58"/>
+              <circle cx="1000" cy="44" r="4"/><circle cx="1018" cy="44" r="4"/><circle cx="1036" cy="44" r="4"/>
+              <line x1="1004" y1="86" x2="1250" y2="86" stroke="#FFFFFF" stroke-width="6"/>
+              <line x1="1004" y1="108" x2="1330" y2="108"/>
+              <line x1="1004" y1="124" x2="1290" y2="124"/>
+              <rect x="1004" y="138" width="86" height="14" fill="#FF2B1F" stroke="none"/>
+            </g>
+            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8A8A85" letter-spacing="2">
+              <text x="10" y="182">FIG.01: WEBSITE</text>
+              <text x="480" y="182">LEAD IN</text>
+              <text x="742" y="182">AUTOMATION</text>
+              <text x="982" y="182">FIG.02: TESTIFY BUILD</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= MARQUEE ======= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>New Websites and Redesigns</span><span class="o">✕</span><span>Workflow Automation</span><span class="o">✕</span><span>Custom Software</span><span class="o">✕</span><span>Instant Quotes</span><span class="o">✕</span>
+      </div>
+    </div>
+
+    <!-- ======= SERVICES ======= -->
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Services</h2>
+          <span class="idx">Sec. 01: What we build</span>
+        </div>
+
+        <div class="svc reveal">
+          <div class="svc-row">
+            <span class="svc-num">/ 01</span>
+            <h3 class="svc-name">Websites: New and Rebuilt</h3>
+            <p class="svc-desc">No website yet? We build you one from scratch. Already have one that is old, slow or full of placeholder text? We rebuild it from the ground up. Modern, fast and mobile first, with reviews and results galleries where customers actually look.
+              <span class="svc-tags">New builds · Rebuilds · Landing pages · Hosting and handover</span></p>
+            <span class="svc-arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+
+        <div class="svc reveal">
+          <div class="svc-row">
+            <span class="svc-num">/ 02</span>
+            <h3 class="svc-name">Automation</h3>
+            <p class="svc-desc">The busywork behind the website, handled automatically. Instant quote forms, lead capture, follow up messages and booking flows that answer customers after hours, not just 9 to 5.
+              <span class="svc-tags">Lead capture · Follow ups · Booking flows</span></p>
+            <span class="svc-arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+
+        <div class="svc reveal">
+          <div class="svc-row">
+            <span class="svc-num">/ 03</span>
+            <h3 class="svc-name">Custom Software</h3>
+            <p class="svc-desc">When a template will not cut it, we build purpose built tools and web apps designed around how the business actually runs, deployed live and ready to use.
+              <span class="svc-tags">Web apps · Internal tools · Dashboards</span></p>
+            <span class="svc-arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= WORK ======= -->
+    <section class="work-sec" id="work">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Selected Work</h2>
+          <span class="idx">Sec. 02: Redesign concepts</span>
+        </div>
+
+        <div class="work-grid">
+
+          <!-- Tampa Bay -->
+          <article class="work-card reveal">
+            <div class="thumb">
+              <div class="frame">
+                <p class="view-label"><span class="tag-new">Testify redesign</span><span>New</span></p>
+                <div class="mock" aria-hidden="true">
+                  <div class="mock-bar"><i></i><i></i><i></i><span class="url"></span></div>
+                  <div class="mock-body">
+                    <div class="mock-hero">
+                      <div class="stars">★★★★★</div>
+                      <div class="bar w70" style="margin-top:8px"></div>
+                      <div class="bar thin w55"></div>
+                      <span class="mock-btn">Get an instant quote</span>
+                    </div>
+                    <div class="mock-cols"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+                  </div>
+                </div>
+                <p class="old-note" style="font-family:var(--mono);font-style:normal">Reviews and results up top. Quote in two taps, any hour.</p>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3>Tampa Bay Pressure Washing</h3>
+              <p>Full redesign concept for a Tampa pressure washing company whose site was hiding its best asset, a 4.9 star reputation. Clean white and deep green rebuild with the reviews and results gallery leading the page, and an instant quote replacing “call to book”.</p>
+              <div class="work-meta"><span><b>Type:</b> Redesign concept</span><span><b>Focus:</b> Reviews + instant quote</span></div>
+            </div>
+          </article>
+
+          <!-- Zachs -->
+          <article class="work-card reveal">
+            <div class="thumb">
+              <div class="frame">
+                <p class="view-label"><span class="tag-new">Testify redesign</span><span>New</span></p>
+                <div class="mock" aria-hidden="true">
+                  <div class="mock-bar"><i></i><i></i><i></i><span class="url"></span></div>
+                  <div class="mock-body">
+                    <div class="mock-hero">
+                      <div class="stars">★★★★★</div>
+                      <div class="bar w85" style="margin-top:8px"></div>
+                      <div class="bar thin w70"></div>
+                      <span class="mock-btn blk">Book online</span>
+                      <span class="mock-btn">See our work</span>
+                    </div>
+                    <div class="mock-cols"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+                  </div>
+                </div>
+                <p class="old-note" style="font-family:var(--mono);font-style:normal">Warm cream and teal rebuild, animated, built mobile-first.</p>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3>Zachs Pressure Washing</h3>
+              <p>Redesign concept for a Tampa pressure washing site with 148 Google reviews buried off page. Cream, deep teal and safety orange rebuild with solid nav, gentle motion throughout, a sticky call bar on mobile, and the review count doing the selling from the first screen.</p>
+              <div class="work-meta"><span><b>Type:</b> Redesign concept</span><span><b>Focus:</b> Mobile first + social proof</span></div>
+            </div>
+          </article>
+
+          <!-- Taylor -->
+          <article class="work-card wide taylor-card reveal">
+            <div class="thumb">
+              <div class="frame">
+                <p class="view-label"><span class="tag-new">Testify redesign: Live</span><span>Palm Harbor, FL</span></p>
+                <div class="taylor-mock" aria-hidden="true">
+                  <div class="mock-bar"><i></i><i></i><i></i><span class="url">taylor-pressure-washing-redesign.vercel.app</span></div>
+                  <div class="taylor-hero">
+                    <p class="taylor-kicker">Taylor Pressure Washing: Palm Harbor, FL</p>
+                    <p class="taylor-headline">Blasted clean.<br /><span>Not blasted apart.</span></p>
+                    <p class="taylor-sub">Cream, black and orange in the Rinseline style. Built to feel alive, with photos, motion and a hero you can play with.</p>
+                    <div class="taylor-actions">
+                      <span class="taylor-btn">Get my price</span>
+                      <span class="taylor-btn secondary">30 second price check</span>
+                      <span class="taylor-phone">(727) 612-8123</span>
+                    </div>
+                  </div>
+                  <div class="wash-strip">
+                    <div class="wash-side dirty">
+                      <div class="wash-label">Before: Dirty driveway</div>
+                      <div class="wash-text">Algae, grime, years of build up</div>
+                    </div>
+                    <div class="wash-nozzle">
+                      <span class="nozzle-icon" aria-hidden="true">↔</span>
+                      <span class="nozzle-text">Drag to wash</span>
+                    </div>
+                    <div class="wash-side clean">
+                      <div class="wash-label">After: Clean photo underneath</div>
+                      <div class="wash-text">Same driveway, bright and clean</div>
+                    </div>
+                  </div>
+                  <div class="ticket-row">
+                    <div class="ticket"><div class="ticket-top">Job ticket 01</div><div class="ticket-name">Driveways</div><div class="ticket-desc">Job ticket service cards, clear and scannable.</div></div>
+                    <div class="ticket"><div class="ticket-top">Job ticket 02</div><div class="ticket-name">House wash</div><div class="ticket-desc">Each service reads like a ticket, not a wall of text.</div></div>
+                    <div class="ticket"><div class="ticket-top">Job ticket 03</div><div class="ticket-name">Roof + more</div><div class="ticket-desc">Built for quick quotes on mobile.</div></div>
+                  </div>
+                </div>
+                <p class="old-note" style="font-family:var(--mono);font-style:normal">Drag the nozzle across a real dirty driveway photo and it cleans where you pass.</p>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3>Taylor Pressure Washing</h3>
+              <p>Live redesign for Taylor Pressure Washing in Palm Harbor, FL. Rinseline style rebuild in cream, black and orange, led by the line “BLASTED CLEAN. NOT BLASTED APART.” The old site had Lorem Ipsum FAQs and testimonials still in place. This rebuild replaces all of that with real proof, clear services and a hero you interact with: drag a photographic nozzle across a real dirty driveway photo and it reveals the clean photo underneath where the jet passes.</p>
+              <p>Below the hero, job ticket service cards keep every service scannable, an orange GET MY PRICE action stays front and centre, and a 30 second price check gives visitors a fast way to start a quote without a long form or a phone only process. Phone is tap to call throughout: (727) 612-8123.</p>
+              <div class="work-meta"><span><b>Type:</b> Live redesign</span><span><b>Location:</b> Palm Harbor, FL</span><span><b>Focus:</b> Interactive wash + instant price check</span><span><b>Style:</b> Rinseline, cream / black / orange</span></div>
+              <div class="work-links">
+                <a class="primary" href="https://taylor-pressure-washing-redesign.vercel.app" target="_blank" rel="noopener">View live site →</a>
+                <a href="https://github.com/psychedgefaceless/taylor-pressure-washing-redesign" target="_blank" rel="noopener">GitHub</a>
+                <a href="tel:+17276128123">Call (727) 612-8123</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= PROCESS ======= -->
+    <section id="process">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>The Process</h2>
+          <span class="idx">Sec. 03: Audit to Automate</span>
+        </div>
+        <div class="process-grid reveal">
+          <div class="step">
+            <div class="n">01</div><span class="arr" aria-hidden="true">→</span>
+            <h3>Audit</h3>
+            <p>We scroll your current site the way a customer does, on a phone and in a hurry, and mark everything costing you calls: buried reviews, dead ends, call only quoting. No site yet? We start from what customers need to find and book you.</p>
+          </div>
+          <div class="step">
+            <div class="n">02</div><span class="arr" aria-hidden="true">→</span>
+            <h3>Redesign</h3>
+            <p>A completely new design built around proof: reviews, results and one clear action on every screen. You see it before anything goes live.</p>
+          </div>
+          <div class="step">
+            <div class="n">03</div><span class="arr" aria-hidden="true">→</span>
+            <h3>Build &amp; Host</h3>
+            <p>The new site is built, hosted and handed over fast and mobile first, ready for customers on any device.</p>
+          </div>
+          <div class="step active">
+            <div class="n">04</div>
+            <h3>Automate</h3>
+            <p>Then we wire the follow through: instant quotes, lead capture and follow ups that keep working after hours, so enquiries never sit unanswered.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= MANIFESTO ======= -->
+    <section class="manifesto">
+      <div class="wrap">
+        <div class="manifesto-grid reveal">
+          <p class="big">Your website is either <span class="r">booking jobs</span> or <span class="o">sending them</span> to the next company.</p>
+          <div>
+            <p class="side">Most local businesses either have a site that was built years ago and left alone, or no site at all. Customers moved on. They check reviews, compare results and book from their phone in minutes.</p>
+            <p class="side">Testify Automation exists to close that gap: a site that proves the work, and systems behind it that never miss an enquiry.</p>
+          </div>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><div class="v">3<span>×</span></div><div class="k">Full redesign concepts built</div></div>
+          <div class="stat"><div class="v">24<span>/7</span></div><div class="k">Lead capture once automation is wired</div></div>
+          <div class="stat"><div class="v">3</div><div class="k">Core services: websites, automation, software</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CONTACT ======= -->
+    <footer id="contact">
+      <div class="foot-in">
+        <p class="foot-kicker">Sec. 04: No forms. No pricing page. Just talk.</p>
+        <h2 class="foot-big">Let's<br /><span class="o">Build</span> Yours</h2>
+
+        <div class="contact-grid">
+          <div class="contact-cell">
+            <p class="k">TikTok: fastest reply</p>
+            <a class="big-link" href="https://www.tiktok.com/@pax_roblox" target="_blank" rel="noopener">@pax_roblox</a>
+            <p>DM “WEBSITE” and I will look at what you have now, or what you are missing if you have no site yet, and show you what your new site would look like before you commit to anything.</p>
+          </div>
+          <div class="contact-cell">
+            <p class="k">Email</p>
+            <a class="big-link" href="mailto:psychedge.faceless@gmail.com">psychedge.<br />faceless@gmail.com</a>
+            <p>Send your current website link and what frustrates you about it. You'll get an honest audit back, not a sales pitch.</p>
+            <button class="copy-btn" id="copyEmail" type="button">Copy email address</button>
+          </div>
+        </div>
+
+        <div class="colophon">
+          <span class="w">Testify Automation</span>
+          <span>Web · Automation · Software</span>
+          <span>Tampa Bay / Remote</span>
+          <span>© <span id="yr">2026</span> <span class="r">■</span> Built by Testify</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Duplicate marquee content for a seamless loop
+      (function () {
+        var track = document.getElementById('marqueeTrack');
+        if (track) track.innerHTML += track.innerHTML;
+      })();
+
+      // Copy email
+      (function () {
+        var btn = document.getElementById('copyEmail');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var email = 'psychedge.faceless@gmail.com';
+          function done() {
+            btn.textContent = 'Copied ✓';
+            btn.classList.add('done');
+            setTimeout(function () { btn.textContent = 'Copy email address'; btn.classList.remove('done'); }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, done);
+          } else { done(); }
+        });
+      })();
+
+      // Reveal on scroll
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (e) { e.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function (e) { io.observe(e); });
+      })();
+
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
