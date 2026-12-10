@@ -327,18 +327,18 @@
 
       /* ---------- process dial ---------- */
       .dial-wrap{ max-width:880px; margin:0 auto; text-align:center; }
-      .dial{ position:relative; width:min(680px,92vw); margin:0 auto; aspect-ratio:2/1.06; }
-      .dial svg.arc{ position:absolute; inset:0; width:100%; height:100%; }
+      .dial{ position:relative; width:min(580px,92vw); margin:0 auto; aspect-ratio:620/230; }
+      .dial svg.arc{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
       .dial-num{
-        position:absolute; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:16px;
-        background:#fff; box-shadow:var(--shadow); border:0; cursor:pointer; font-family:var(--sans);
-        font-weight:800; font-size:17px; color:var(--body); display:flex; align-items:center; justify-content:center;
-        transition:background .5s var(--ease), color .5s var(--ease), transform .5s var(--ease);
+        position:absolute; z-index:2; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:16px;
+        background:#fff; box-shadow:0 10px 24px -10px rgba(35,43,54,.35), 0 2px 8px -2px rgba(6,6,18,.12); border:1.5px solid #C9C4BC; cursor:pointer; font-family:var(--sans);
+        font-weight:800; font-size:17px; color:var(--slate); display:flex; align-items:center; justify-content:center;
+        transition:background .5s var(--ease), color .5s var(--ease), transform .5s var(--ease), border-color .3s var(--ease);
       }
-      .dial-num:hover{ transform:translate(-50%,-50%) scale(1.08); }
-      .dial-num.on{ background:var(--slate); color:#fff; transform:translate(-50%,-50%) scale(1.14); }
+      .dial-num:hover{ transform:translate(-50%,-50%) scale(1.08); border-color:var(--slate); }
+      .dial-num.on{ background:var(--slate); color:#fff; border-color:var(--slate); transform:translate(-50%,-50%) scale(1.14); }
       @media (max-width:560px){ .dial-num{ width:46px; height:46px; font-size:14.5px; border-radius:13px; } }
-      .dial-card{ max-width:620px; margin:clamp(6px,1vw,14px) auto 0; padding:clamp(26px,3.4vw,40px); text-align:center; }
+      .dial-card{ max-width:620px; margin:10px auto 0; padding:clamp(26px,3.4vw,40px); text-align:center; position:relative; z-index:1; }
       .dial-card h3{ font-size:clamp(24px,2.8vw,32px); }
       .dial-card p{ color:var(--body); margin-top:12px; }
       .dial-card .tags{ display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
@@ -994,21 +994,32 @@
       <!-- 8. Process dial -->
       <section style="padding-top:0">
         <div class="wrap">
-          <div class="sec-head rv">
+          <div class="sec-head rv" style="margin-bottom:26px">
             <span class="eyebrow"><span class="dia"></span> Process <span class="dia"></span></span>
             <h2>A collaborative approach</h2>
           </div>
           <div class="dial-wrap rv">
             <div class="dial" id="dial">
-              <svg class="arc" viewBox="0 0 680 360" fill="none" aria-hidden="true">
-                <path d="M 40 340 A 300 300 0 0 1 640 340" stroke="#DDD9D4" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
-                <path d="M 90 340 A 250 250 0 0 1 590 340" stroke="#E9E5E0" stroke-width="2"/>
+              <svg class="arc" viewBox="0 0 620 230" fill="none" aria-hidden="true">
+                <path d="M 107 191 A 210 210 0 0 1 513 191" stroke="#D8D0BE" stroke-width="16" stroke-linecap="round" opacity=".65"/>
+                <path d="M 107 191 A 210 210 0 0 1 513 191" stroke="#3A484E" stroke-width="3.5" stroke-dasharray="5 9" stroke-linecap="round"/>
+                <path d="M 141 200 A 175 175 0 0 1 479 200" stroke="#747B83" stroke-width="2.5"/>
+                <circle cx="107" cy="191" r="5" fill="#3A484E"/>
+                <circle cx="182" cy="78" r="5" fill="#3A484E"/>
+                <circle cx="310" cy="35" r="5" fill="#3A484E"/>
+                <circle cx="438" cy="78" r="5" fill="#3A484E"/>
+                <circle cx="513" cy="191" r="5" fill="#3A484E"/>
               </svg>
+              <button type="button" class="dial-num on" style="left:17.29%;top:82.91%" aria-label="Step 01: Discover">01</button>
+              <button type="button" class="dial-num" style="left:29.40%;top:34.09%" aria-label="Step 02: Define">02</button>
+              <button type="button" class="dial-num" style="left:50%;top:15.22%" aria-label="Step 03: Design">03</button>
+              <button type="button" class="dial-num" style="left:70.60%;top:34.09%" aria-label="Step 04: Develop">04</button>
+              <button type="button" class="dial-num" style="left:82.71%;top:82.91%" aria-label="Step 05: Optimization">05</button>
             </div>
             <div class="card dial-card">
               <h3 id="dialTitle">Discover</h3>
-              <p id="dialDesc">We start with your business, your customers and the site you have today, or the one you are missing.</p>
-              <div class="tags" id="dialTags"></div>
+              <p id="dialDesc">We start with your business, your customers and the site you have today, or the one you are missing. What is working, what is not, and what the new site has to do.</p>
+              <div class="tags" id="dialTags"><span class="tag">Audit</span><span class="tag">Goals</span><span class="tag">Research</span></div>
               <div class="foot">
                 <a class="story-link" href="#contact" data-nav="contact" style="margin-top:0">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 <span class="stepno" id="dialStep">STEP 01 /05</span>
@@ -2251,20 +2262,23 @@
         var tags = document.getElementById('dialTags');
         var stepNo = document.getElementById('dialStep');
         var btns = [];
-        var cx = 340, cy = 328, r = 292;
+        var cx = 310, cy = 245, r = 210;
+        var existing = dial.querySelectorAll('.dial-num');
         STEPS.forEach(function (s, i) {
-          var ang = Math.PI - (i * Math.PI / (STEPS.length - 1));
-          var x = (cx + r * Math.cos(ang)) / 680 * 100;
-          var y = (cy - r * Math.sin(ang)) / 360 * 100;
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'dial-num';
+          var ang = (165 - i * 37.5) * Math.PI / 180;
+          var x = (cx + r * Math.cos(ang)) / 620 * 100;
+          var y = (cy - r * Math.sin(ang)) / 230 * 100;
+          var b = existing[i] || document.createElement('button');
+          if (!existing[i]) {
+            b.type = 'button';
+            b.className = 'dial-num';
+            dial.appendChild(b);
+          }
           b.textContent = s.n;
           b.style.left = x + '%';
           b.style.top = y + '%';
           b.setAttribute('aria-label', 'Step ' + s.n + ': ' + s.t);
           (function (n) { b.addEventListener('click', function () { setStep(n); restart(); }); })(i);
-          dial.appendChild(b);
           btns.push(b);
         });
         var idx = 0, timer = null;
