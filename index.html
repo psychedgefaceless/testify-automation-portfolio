@@ -199,7 +199,9 @@
         .menu-btn{ width:38px; height:38px; }
       }
 
-      /* ---------- pages ---------- */
+      /* ---------- pages: hidden until active, but the home page carries
+         .active in the HTML itself and a standalone script below activates
+         the routed page, so content never depends on the main script ---------- */
       .page{ display:none; }
       .page.active{ display:block; animation:pageIn .7s var(--ease); }
       @keyframes pageIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
@@ -636,7 +638,7 @@
         .float-layer{ transform:none !important; }
       }
     </style>
-    <noscript><style>.rv, .rv.pre{ opacity:1 !important; transform:none !important; }</style></noscript>
+    <noscript><style>.rv, .rv.pre{ opacity:1 !important; transform:none !important; } .page{ display:block !important; }</style></noscript>
   </head>
   <body>
 
@@ -704,7 +706,7 @@
     </header>
 
     <!-- ======= PAGE: HOME ======= -->
-    <main class="page" data-page="home">
+    <main class="page active" data-page="home">
 
       <!-- 1. Hero -->
       <div class="hero">
@@ -1982,6 +1984,23 @@
     </main>
 
     <script>
+      // ---------- page activation safety net ----------
+      // Deliberately its own tiny script element, independent of the main
+      // script below: if that script is delayed, blocked or throws, this
+      // one still activates the routed page. The home page also carries
+      // .active in the HTML itself, so the site renders with no script
+      // at all and can never sit blank behind the nav.
+      (function () {
+        var h = (location.hash || '#home').replace('#', '').replace('/', '');
+        if (h === '' || h === 'home-services') h = 'home';
+        var pages = document.querySelectorAll('.page');
+        var found = false;
+        pages.forEach(function (p) { if (p.getAttribute('data-page') === h) found = true; });
+        if (!found) h = 'notfound';
+        pages.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-page') === h); });
+      })();
+    </script>
+    <script>
       // ---------- keep shared CTA + footer after every page ----------
       (function () {
         var cta = document.getElementById('sharedCta');
@@ -2031,6 +2050,9 @@
           requestAnimationFrame(function () { observeReveals(); armSweep(); });
         }
         window.addEventListener('hashchange', show);
+        // Activate the routed page first, before any menu or reveal wiring,
+        // so an error further down can never leave every page hidden.
+        show();
 
         // menu
         var btn = document.getElementById('menuBtn');
@@ -2112,7 +2134,6 @@
         window.addEventListener('resize', function () { observeReveals(); });
         window.addEventListener('load', function () { observeReveals(); armSweep(); });
 
-        show();
         observeReveals();
         armSweep();
       })();
